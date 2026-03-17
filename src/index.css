@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --crimson: #DC143C;
+  --blood-red: #8B0000;
+  --gold: #C0A060;
+  --bg: #050505;
+  --text: #F0EDE8;
+  --muted: #333333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow Condensed', sans-serif;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* Hide default cursor globally */
+* { cursor: none !important; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blood-red); }
+
+/* Reset Canvas */
+canvas { display: block; }
+
+/* Scroll progress bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--crimson);
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* Utility: Crimson underline hover animation */
+.nav-link {
+  position: relative;
+  color: var(--text);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  background: var(--crimson);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
+.nav-link:hover { color: var(--crimson); }
+.nav-link.active { color: var(--crimson); }
+.nav-link.active::after { width: 100%; }
+
+/* CTA button styles */
+.btn-outline {
+  border: 1px solid var(--crimson);
+  background: transparent;
+  color: var(--text);
+  padding: 18px 48px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: inline-block;
+}
+.btn-outline:hover {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.btn-primary {
+  background: var(--crimson);
+  color: #fff;
+  padding: 18px 48px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: background 0.3s ease;
+  border: none;
+  width: 100%;
+}
+.btn-primary:hover { background: var(--blood-red); }
+.btn-primary:active { transform: scale(0.97); }
+
+/* Ticker animation */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-inner {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker 30s linear infinite;
+}
+
+/* Loader split curtain */
+.loader-curtain-top {
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.loader-curtain-bottom {
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.loader-exit .loader-curtain-top { transform: translateY(-100%); }
+.loader-exit .loader-curtain-bottom { transform: translateY(100%); }
+
+/* Product card tilt */
+.product-card {
+  transform-style: preserve-3d;
+  transition: box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+/* Size selector */
+.size-btn {
+  border: 1px solid #222;
+  background: transparent;
+  color: var(--text);
+  padding: 8px 14px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  cursor: none;
+  transition: all 0.2s ease;
+}
+.size-btn:hover { border-color: #555; }
+.size-btn.active {
+  border-color: var(--crimson);
+  background: var(--crimson);
+  color: #fff;
+}
+
+/* Spec row */
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0 10px 16px;
+  border-left: 2px solid var(--crimson);
+  margin-bottom: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: #aaa;
+}
+.spec-row span:last-child { color: var(--text); }
+
+/* Customizer collapse animation */
+.customizer-content {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.customizer-content.open { max-height: 400px; }
